@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d1b"><title>My Progress Universe</title>
+<style>
+:root{--bg:#080d1b;--panel:#121c31;--line:#293957;--text:#edf3ff;--muted:#9baac8;--cyan:#67e8f9;--violet:#aa91ff;--green:#63e6b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#263b69,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,sans-serif}.wrap{max-width:1100px;margin:auto;padding:20px}.top,.row,.tabs,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.top{margin-bottom:18px}.brand{display:flex;gap:12px;align-items:center}.logo{background:linear-gradient(135deg,#5e7cff,#a16bff);padding:12px;border-radius:14px}.brand h1{font-size:20px;margin:0}.muted,small{color:var(--muted)}.muted{font-size:13px}.btn,.tab,select{background:#15223b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}.btn.primary{background:linear-gradient(120deg,#526fff,#865fe8);border:0}.tabs{justify-content:flex-start;overflow:auto;margin:15px 0}.tab.active{border-color:var(--cyan);background:#26385d}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.card{background:linear-gradient(145deg,#142039,#0e172a);border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:14px}.card h2,.card h3{margin:0 0 12px}.hero{background:radial-gradient(circle at 35% 50%,#314d87,#101a31 68%);min-height:270px;overflow:hidden}.universe{display:flex;align-items:center;justify-content:center;gap:20px;min-height:205px}.planetbox{width:190px;height:190px;display:grid;place-items:center;position:relative;flex-shrink:0}.planet{width:145px;height:145px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#b6d8ff,#637fd0 40%,#293a80 75%,#111a43);box-shadow:inset -20px -20px 35px #090f2c,0 0 45px #83a4ff88;position:relative}.planet:before{content:"";position:absolute;background:#69c9ac;width:65px;height:35px;border-radius:60% 35%;top:38px;left:25px;transform:rotate(-25deg);box-shadow:35px 45px 0 -9px #5cc4a0}.orbit{position:absolute;width:190px;height:65px;border:1px solid #b2c6ff88;border-radius:50%;transform:rotate(-20deg)}.moon{position:absolute;right:12px;top:18px;width:22px;height:22px;border-radius:50%;background:#fff0c8;box-shadow:0 0 20px #fff}.world h2{font-size:25px;margin:5px 0}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.15em;text-transform:uppercase}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#091326aa;border:1px solid #2c3d5c;border-radius:12px;padding:10px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}.overview{display:flex;align-items:center;gap:16px}.ring{width:115px;height:115px;position:relative;flex-shrink:0}.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:9}.track{stroke:#293957}.arc{stroke:#68e4ca;stroke-linecap:round;transition:.3s}.ringtext{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ringtext b{font-size:24px}.ringtext small{font-size:10px}.bar{height:8px;background:#293957;border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#60e0c4,#8490ff,#b18aff);width:0}.section{margin:17px 0 10px}.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.group{background:#0b1528;border:1px solid var(--line);border-radius:13px;padding:12px}.group h3{font-size:13px;margin:0 0 8px}.task{display:flex;gap:9px;border-top:1px solid #1c2a43;padding:9px 0;font-size:13px}.task input{accent-color:#62e6b5;margin-top:3px}.task label{flex:1}.task small{display:block;font-size:11px}.task.done label{text-decoration:line-through;color:#8796b4}.xp{font-size:10px;color:#b5c4e5;white-space:nowrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{display:flex;justify-content:space-between;border-bottom:1px solid #273653;padding:8px 0;font-size:13px}.notegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}textarea{width:100%;min-height:75px;background:#091326;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}.achievement{padding:11px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#0b1528}.locked{opacity:.4}.footer{text-align:center;color:#71809f;font-size:11px;padding:15px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#24395c;padding:10px 16px;border-radius:10px;opacity:0;transition:.2s}.toast.show{opacity:1}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.tasks{grid-template-columns:1fr}.universe{flex-direction:column;padding:10px}.hero{min-height:410px}.world{text-align:center}.two{grid-template-columns:1fr}}@media(max-width:480px){.wrap{padding:12px}.brand h1{font-size:16px}.top{align-items:flex-start}.top .btn{padding:7px;font-size:11px}.notegrid{grid-template-columns:1fr}}
+
+.planet{transition:filter .6s,box-shadow .6s,transform .6s;background:
+ radial-gradient(ellipse at 32% 26%,#c5e5ff 0,#85a9ee 20%,#637fd0 43%,#35488f 70%,#182451 100%)}
+.planet:before{transition:all .6s}
+.citylights{position:absolute;inset:0;border-radius:50%;z-index:2;opacity:0;transition:opacity .7s;background:
+ radial-gradient(circle at 37% 39%,#fff5b0 0 2px,transparent 3px),
+ radial-gradient(circle at 46% 43%,#fff1a8 0 2px,transparent 3px),
+ radial-gradient(circle at 53% 35%,#bff9ff 0 2px,transparent 3px),
+ radial-gradient(circle at 60% 52%,#fff0a0 0 2px,transparent 3px),
+ radial-gradient(circle at 34% 57%,#b7f7ff 0 2px,transparent 3px),
+ radial-gradient(circle at 68% 42%,#ffeaa0 0 2px,transparent 3px),
+ radial-gradient(circle at 51% 62%,#fff1a8 0 2px,transparent 3px)}
+.continentcity{position:absolute;z-index:3;left:25%;top:24%;width:58%;height:52%;opacity:0;transition:opacity .7s;background:
+ linear-gradient(90deg,transparent 0 12%,#9cf4df 13% 15%,transparent 16% 31%,#9cf4df 32% 34%,transparent 35% 52%,#9cf4df 53% 55%,transparent 56%),
+ linear-gradient(0deg,transparent 0 30%,#a9f6e6 31% 33%,transparent 34% 58%,#a9f6e6 59% 61%,transparent 62%);
+ clip-path:polygon(8% 35%,22% 10%,45% 18%,60% 0,90% 22%,78% 48%,96% 70%,63% 85%,38% 70%,20% 95%,0 65%)}
+.planetRing{position:absolute;width:210px;height:74px;border:0 solid #b6caff;border-radius:50%;transform:rotate(-19deg);opacity:0;transition:all .7s;pointer-events:none;box-shadow:0 0 0 #9fbaff}
+.satellite{position:absolute;right:0;top:12px;font-size:0;color:#ffe6a6;opacity:0;transition:all .7s;text-shadow:0 0 14px #fff}
+.station{position:absolute;left:0;bottom:25px;color:#b9d9ff;font-size:0;opacity:0;transition:all .7s;text-shadow:0 0 12px #86caff}
+.planetbox[data-stage="1"] .citylights,.planetbox[data-stage="2"] .citylights,.planetbox[data-stage="3"] .citylights,.planetbox[data-stage="4"] .citylights,.planetbox[data-stage="5"] .citylights{opacity:.9}
+.planetbox[data-stage="2"] .continentcity,.planetbox[data-stage="3"] .continentcity,.planetbox[data-stage="4"] .continentcity,.planetbox[data-stage="5"] .continentcity{opacity:.85}
+.planetbox[data-stage="3"] .planetRing,.planetbox[data-stage="4"] .planetRing,.planetbox[data-stage="5"] .planetRing{opacity:1;border-width:3px;box-shadow:0 0 13px #8faaff99}
+.planetbox[data-stage="4"] .satellite,.planetbox[data-stage="5"] .satellite{opacity:1;font-size:24px;right:-3px;top:4px}
+.planetbox[data-stage="5"] .station{opacity:1;font-size:23px;left:-7px;bottom:15px}
+.planetbox[data-stage="5"] .planet{transform:scale(1.06);box-shadow:inset -20px -20px 35px #090f2c,0 0 70px #83a4ffcc}
+.planetbox[data-stage="0"] .planet{filter:saturate(.8) brightness(.9)}
+
+/* Cyberpunk city evolution */
+.hero{background:radial-gradient(ellipse at 50% 5%,#243a67 0,#111a31 58%,#0b1222 100%);min-height:330px}
+.universe{min-height:270px;gap:12px}
+.city-scene{position:relative;flex:1;min-width:0;height:270px;overflow:hidden;border-radius:13px;background:linear-gradient(180deg,#101b36 0%,#19284a 58%,#101a30 100%);border:1px solid #31466b;box-shadow:inset 0 -35px 60px #070d1b99}
+.city-scene:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 16% 22%,#d5e8ff 0 1px,transparent 2px),radial-gradient(circle at 73% 17%,#b8caff 0 1px,transparent 2px),radial-gradient(circle at 88% 35%,#e8caff 0 1px,transparent 2px),radial-gradient(circle at 44% 12%,#d5e8ff 0 1px,transparent 2px)}
+.city-skyline{position:absolute;inset:0 0 22px;display:flex;align-items:flex-end;justify-content:center;padding:0 9px;z-index:2}
+.city-skyline svg{width:100%;height:100%;overflow:visible}
+.city-ground{position:absolute;bottom:0;left:0;right:0;height:25px;background:linear-gradient(180deg,#1b2b48,#080f20);border-top:1px solid #45dff077;z-index:3}
+.city-ground:before{content:"";position:absolute;left:0;right:0;top:10px;height:1px;background:linear-gradient(90deg,transparent,#4ceaff,#f04da7,#4ceaff,transparent);box-shadow:0 0 12px #48dfff}
+.city-ground:after{content:"";position:absolute;left:10%;right:10%;top:16px;height:2px;background:repeating-linear-gradient(90deg,#7deaff 0 18px,transparent 18px 38px);opacity:.4}
+.city-caption{position:absolute;z-index:4;right:10px;bottom:7px;font-size:9px;letter-spacing:.13em;color:#d9e7ff;text-shadow:0 0 8px #5deaff}
+.world{max-width:220px;flex:0 0 190px}
+@media(max-width:760px){.hero{min-height:430px}.universe{flex-direction:column;gap:10px;padding:8px}.city-scene{width:100%;flex:none;height:255px}.world{text-align:center;max-width:100%;flex:auto}.world h2{font-size:20px}}
+@media(max-width:480px){.city-scene{height:225px}.city-caption{font-size:8px}}
+</style></head><body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">✦</div><div><h1>My Progress Universe</h1><small>14-DAY PERSONAL MISSION</small></div></div><div><button class="btn" id="backup">↓ Backup</button> <button class="btn" id="restore">↑ Restore</button><input id="file" type="file" accept="application/json" hidden></div></header>
+<section class="card" id="cloudPanel" style="margin:14px 0">
+ <div class="row" style="flex-wrap:wrap"><div><div class="eyebrow">ONLINE SUPERVISION</div><b>My Progress Universe · Cloud Sync</b><div class="muted" id="cloudStatus">Belum terhubung. Setelah konfigurasi Firebase dan GitHub Pages selesai, login Google untuk sinkronisasi online.</div></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="googleLogin">Login Google</button><button class="btn" id="cloudSync" disabled>Sinkronkan</button><button class="btn" id="googleLogout" disabled>Logout</button></div></div>
+ <div id="roleInfo" class="muted" style="margin-top:8px">Akun Student mengisi laporan. Akun Supervisor dapat melihat laporan dan memberi umpan balik.</div>
+ <div id="supervisorPanel" style="display:none;margin-top:14px"><h3>Supervisor dashboard</h3><div id="reportsList" class="muted">Belum ada laporan.</div></div>
+ <div id="feedbackPanel" style="display:none;margin-top:14px"><h3>Catatan Ustadzah</h3><textarea id="supervisorFeedback" rows="3" placeholder="Tulis komentar atau evaluasi..." style="width:100%"></textarea><button class="btn primary" id="saveFeedback" style="margin-top:8px">Simpan feedback</button></div>
+</section>
+
+<nav class="tabs"><button class="tab active" data-page="home">Overview</button><button class="tab" data-page="daily">Daily Mission</button><button class="tab" data-page="goals">Goals & Schedule</button><button class="tab" data-page="badges">Achievements</button></nav>
+<section id="home" class="page active"><div class="grid">
+<div class="card hero"><div class="universe"><div class="city-scene"><div class="city-skyline" id="citySkyline"></div><div class="city-ground"></div><div class="city-caption" id="cityCaption">0 / 14 BUILDINGS CONSTRUCTED</div></div><div class="world"><div class="eyebrow">YOUR CITY IS RISING</div><h2 id="world">Empty Development Zone</h2><p class="muted" id="worlddesc">Setiap hari yang berhasil membangun satu gedung baru. Bangunan berikutnya semakin tinggi, megah, dan mewah.</p><div class="muted" id="stage">STAGE 1 · AWAKENING</div></div></div><div class="stats"><div class="stat"><b id="xp">0</b><span>Total XP</span></div><div class="stat"><b id="level">1</b><span>Explorer level</span></div><div class="stat"><b id="streak">0</b><span>Day streak*</span></div></div></div>
+<div class="card"><h2>Today's progress</h2><div class="overview"><div class="ring"><svg viewBox="0 0 120 120" width="115" height="115"><circle class="track" cx="60" cy="60" r="49"/><circle class="arc" id="arc" cx="60" cy="60" r="49" stroke-dasharray="307.9" stroke-dashoffset="307.9"/></svg><div class="ringtext"><b id="pct">0%</b><small>COMPLETE</small></div></div><div style="flex:1"><h3 id="todaystatus">Mission not started</h3><p class="muted" id="count">0 tasks complete</p><div class="bar"><i id="todaybar"></i></div></div></div><div class="section row"><b>14-day journey</b><span class="muted" id="totalpct">0%</span></div><div class="bar"><i id="totalbar"></i></div><p class="muted">*Streak menghitung hari berurutan dengan penyelesaian minimal 70% dari Day 1.</p></div></div>
+<div class="two"><div class="card"><h3>Today's focus</h3><div id="focus"></div><button class="btn primary" onclick="switchPage('daily')">Open daily mission →</button></div><div class="card"><h3>Weekly allocation</h3><div class="metric"><span>English</span><b>7h</b></div><div class="metric"><span>Materi sekolah (Academic)</span><b>6h</b></div><div class="metric"><span>Simple Python Project</span><b>3h</b></div><div class="metric"><span>AI for Learning</span><b>3h</b></div><div class="metric"><span>Personal Study App</span><b>1.5h</b></div><div class="metric"><span>Review & flexible</span><b>3.5h</b></div></div></div></section>
+<section id="daily" class="page"><div class="card"><div class="row"><div><h2 id="daytitle">Day 1</h2><p class="muted">Pilih Day 1–14. Misi proyek di bawah ini berubah mengikuti roadmap 3 proyek yang sudah ditentukan.</p></div><div class="controls"><button class="btn" id="prev">←</button><select id="day"></select><button class="btn" id="next">→</button></div></div><div class="overview"><div class="ring"><svg viewBox="0 0 120 120" width="115" height="115"><circle class="track" cx="60" cy="60" r="49"/><circle class="arc" id="darc" cx="60" cy="60" r="49" stroke-dasharray="307.9" stroke-dashoffset="307.9"/></svg><div class="ringtext"><b id="dpct">0%</b><small>COMPLETE</small></div></div><div><h3 id="dstatus">Ready for takeoff</h3><p class="muted" id="dcount"></p></div></div><div id="missionSpotlight" class="card" style="margin-top:16px;border:1px solid rgba(91,234,255,.35);background:linear-gradient(135deg,rgba(24,48,82,.8),rgba(20,17,48,.85))"></div><div id="taskgroups" class="tasks" style="margin-top:15px"></div></div>
+<div class="card"><h2>Daily reflection & missed-task notes</h2><p class="muted">Catat dengan jujur. Jika sakit atau ada hal di luar kendali, sesuaikan rencana—tidak perlu menghukum diri.</p><div class="notegrid"><div><label>Hal terbaik hari ini</label><textarea id="best" placeholder="Apa yang berjalan baik?"></textarea></div><div><label>Hal yang ingin diperbaiki</label><textarea id="improve" placeholder="Apa yang bisa diperbaiki?"></textarea></div><div><label>Tugas terlewat & alasannya</label><textarea id="missed" placeholder="Apa yang terlewat dan mengapa?"></textarea></div><div><label>Rencana pemulihan</label><textarea id="recovery" placeholder="Langkah kecil berikutnya..."></textarea></div></div><small id="saved">Tersimpan otomatis di perangkat ini.</small></div>
+<div class="card" id="accountabilityCard">
+ <div class="eyebrow">ACCOUNTABILITY · REFLEKSI & EVALUASI</div>
+ <h2>Evaluasi tulisan tangan</h2>
+ <p class="muted">Konsekuensi ini baru diperiksa setelah kamu menutup evaluasi hari tersebut. Jika progres di bawah 70% karena sakit, keadaan darurat, atau hal di luar kendali, pilih pengecualian—tidak ada punishment.</p>
+ <div id="accountabilityStatus" class="achievement">Pilih status akhir hari untuk melihat apakah evaluasi diperlukan.</div>
+ <div id="accountabilityActions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+  <button class="btn primary" id="closeDayBtn">Tutup evaluasi hari ini</button>
+  <button class="btn" id="exemptDayBtn">Ada kendala di luar kendali</button>
+ </div>
+ <div id="writingPenalty" style="display:none;margin-top:14px">
+  <h3>Writing & Evaluation Penalty</h3>
+  <p><b>Tulis tangan 1 halaman</b> untuk mengevaluasi hari ini. Gunakan lima panduan berikut:</p>
+  <ol>
+   <li><b>What went wrong?</b> Apa yang tidak berjalan sesuai rencana?</li>
+   <li><b>Why did it happen?</b> Apa penyebabnya?</li>
+   <li><b>My responsibility:</b> Bagian mana yang sebenarnya bisa saya kendalikan?</li>
+   <li><b>Improvement:</b> Tiga langkah realistis untuk memperbaiki besok.</li>
+   <li><b>Commitment:</b> Apa satu komitmen yang masuk akal untuk besok?</li>
+  </ol>
+  <label style="display:flex;gap:9px;align-items:flex-start;margin:12px 0"><input type="checkbox" id="handwritingDone" style="margin-top:4px"><span>Saya sudah menulis evaluasi tangan satu halaman.</span></label>
+  <button class="btn primary" id="saveHandwritingBtn">Simpan konfirmasi</button>
+ </div>
+ <div id="accountabilityDone" class="achievement" style="display:none;margin-top:12px"></div>
+ <small class="muted">Aturan: maksimal satu evaluasi per hari; tidak ada pengulangan atau tambahan hukuman. Jangan mengorbankan tidur, makan, ibadah, atau kesehatan.</small>
+</div></section>
+<section id="goals" class="page"><div class="card"><h2>Weekly goals allocation · 24 jam</h2><p class="muted">Kelas online English termasuk dalam target 7 jam per minggu.</p><div class="metric"><span>English — Grammar & Academic Vocabulary</span><b>7 jam</b></div><div class="metric"><span>Belajar materi sekolah (Academic)</span><b>6 jam</b></div><div class="metric"><span>Simple Python Project</span><b>3 jam</b></div><div class="metric"><span>AI for Learning</span><b>3 jam</b></div><div class="metric"><span>Personal Study App</span><b>1,5 jam</b></div><div class="metric"><span>Review & flexible</span><b>3,5 jam</b></div></div><div class="two"><div class="card"><h3>Daily foundations</h3><div class="metric"><span>Bangun</span><b>04.15</b></div><div class="metric"><span>Target tidur</span><b>20.00</b></div><div class="metric"><span>Tahajud</span><b>Fleksibel</b></div><div class="metric"><span>Murojaah Maghrib</span><b>45 menit</b></div><div class="metric"><span>Murojaah Isya</span><b>45 menit</b></div><div class="metric"><span>Olahraga</span><b>20–30 menit</b></div><div class="metric"><span>Screen & reflection</span><b>Harian</b></div></div><div class="card"><h3>Project rotation · Focus + Maintenance</h3><div class="metric"><span>Senin</span><b>Python + AI</b></div><div class="metric"><span>Selasa</span><b>AI + Study App</b></div><div class="metric"><span>Rabu</span><b>Python + AI</b></div><div class="metric"><span>Kamis</span><b>AI + Study App</b></div><div class="metric"><span>Jumat</span><b>Study App + Python</b></div><div class="metric"><span>Sabtu</span><b>Project continuation</b></div><div class="metric"><span>Minggu</span><b>Review & rest</b></div></div></div><div class="card"><h3>Reward & recovery</h3><div class="metric"><span>3 hari konsisten</span><b>Aktivitas favorit</b></div><div class="metric"><span>7 hari konsisten</span><b>Buku / barang kecil</b></div><div class="metric"><span>14 hari</span><b>Reward spesial bersama keluarga</b></div><p class="muted">Jika ada tugas terlewat: lakukan refleksi singkat dan pilih satu langkah pemulihan yang realistis. Olahraga tetap menjadi kebiasaan sehat, bukan hukuman. Jangan mengganti tugas terlewat dengan olahraga tambahan atau mengorbankan tidur, makan, ibadah, dan kesehatan.</p></div></section>
+<section id="badges" class="page"><div class="card"><h2>Achievements</h2><div id="achievements"></div></div><div class="card"><h2>14-day progress history</h2><div id="history"></div></div></section><footer class="footer">MY PROGRESS UNIVERSE · YOUR PACE, YOUR JOURNEY · Local-first planner</footer></main><div class="toast" id="toast"></div>
+<script>
+const $=x=>document.getElementById(x);const escHtml=v=>String(v??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));let day=1,state={checks:{},notes:{},evaluations:{},missReasons:{}};try{state=JSON.parse(localStorage.getItem('mpu-v1'))||state}catch(e){};state.checks=state.checks||{};state.notes=state.notes||{};state.evaluations=state.evaluations||{};state.missReasons=state.missReasons||{};
+const names=['Ibadah & daily foundations','Core learning','Project & review','Murojaah','Health & reflection'];
+function project(d){
+ const missions={
+  1:['Simple Python Project · Day 1','Pelajari variables, data types, input/output, dan operasi matematika. Buat kalkulator pengeluaran sederhana. Output: program kalkulator berjalan.',15],
+  2:['AI for Learning · Day 1','Pahami AI sebagai learning partner, bukan pengganti berpikir. Catat 5 aturan penggunaan AI yang aman, kritis, dan efektif untuk belajar.',15],
+  3:['Simple Python Project · Day 2','Pelajari conditional statements dan loops. Buat menu transaksi sederhana untuk Expense Tracker. Output: menu interaktif berjalan.',15],
+  4:['AI for Learning · Day 2','Latih effective prompting: konteks, tujuan, batasan, dan format jawaban. Bandingkan prompt kurang jelas dan prompt yang baik. Output: 10 prompt belajar.',15],
+  5:['Personal Study App · Day 1','Tentukan kebutuhan aplikasi offline, pengguna, fitur utama, dan alur halaman. Output: daftar fitur dan wireframe sederhana.',15],
+  6:['Project continuation','Lanjutkan proyek yang paling membutuhkan perhatian: Python Expense Tracker, AI for Learning, atau Personal Study App. Catat output nyata yang dihasilkan.',15],
+  7:['Weekly review · Week 1','Tinjau hasil proyek minggu pertama, catat hambatan, dan pilih prioritas minggu kedua. Tidak wajib mengejar semua tugas yang tertinggal.',10],
+  8:['Simple Python Project · Day 3','Pelajari functions. Buat fungsi tambah transaksi dan hitung saldo. Output: program memiliki fungsi yang terpisah.',15],
+  9:['AI for Learning · Day 3','Gunakan AI untuk active recall: minta pertanyaan bertahap, jawab sendiri, lalu minta feedback dan identifikasi kelemahan. Output: satu sesi latihan terdokumentasi.',15],
+  10:['Simple Python Project · Day 4','Pelajari file handling sederhana. Simpan transaksi ke file dan baca kembali datanya. Output: data tetap tersedia setelah program ditutup.',15],
+  11:['AI for Learning · Day 4','Gunakan AI sebagai research assistant. Periksa klaim dengan sumber asli dan bedakan fakta, opini, serta asumsi. Output: satu analisis informasi yang diverifikasi.',15],
+  12:['Personal Study App · Day 2','Bangun tampilan utama, fitur tambah topik dan catatan, serta penyimpanan lokal. Output: fitur utama aplikasi dapat digunakan.',15],
+  13:['AI for Learning · Day 5','Gabungkan prompting, active recall, verifikasi, dan evaluasi menjadi workflow belajar pribadi. Output: draft Personal AI Learning Handbook.',15],
+  14:['Final review · 14-day journey','Selesaikan dan dokumentasikan hasil: demo Personal Study App, jalankan Python Expense Tracker, dan finalisasi AI Learning Handbook. Output: mini portfolio 14 hari.',15]
+ };
+ return missions[d]||['Project continuation','Lanjutkan proyek sesuai prioritas dan dokumentasikan hasilnya.',15];
+}
+
+function secondaryProject(d){
+ const dayOfWeek=(d-1)%7;
+ const map={
+  0:['AI for Learning · Maintenance','20 menit: rapikan satu prompt belajar atau catat satu temuan tentang penggunaan AI yang efektif. Output: satu catatan kecil.'],
+  1:['Personal Study App · Maintenance','20 menit: tinjau wireframe/fitur dan tulis satu perbaikan kecil. Output: satu keputusan desain.'],
+  2:['AI for Learning · Maintenance','20 menit: uji satu prompt belajar dan catat apakah hasilnya membantu. Output: satu evaluasi singkat.'],
+  3:['Personal Study App · Maintenance','20 menit: buat sketsa atau perbaiki satu bagian alur aplikasi. Output: satu perubahan kecil.'],
+  4:['Simple Python Project · Maintenance','20 menit: tinjau kode Expense Tracker atau perbaiki satu hal kecil. Output: satu perbaikan.'],
+  5:['Project check-in','20 menit: cek progres dua proyek lain dan tulis langkah berikutnya. Output: daftar next steps.'],
+  6:['Rest day','Tidak ada sesi proyek sekunder wajib. Gunakan waktu untuk istirahat dan weekly review ringan.']
+ };
+ return map[dayOfWeek];
+}
+
+function tasks(d){let slots=[
+[0,'Bangun & merapikan kasur','Bangun sekitar 04.15.',5],
+[0,'Tahajud','Durasi fleksibel sesuai kondisi dan waktu Subuh.',10],
+null,
+
+null,
+[1,'English — 60 menit','Kelas online termasuk dalam target; fokus sesuai jadwal.',15],
+[1,'Belajar materi sekolah (Academic) — 50–60 menit','Flexible learning: pilih kebutuhan hari ini (materi sekolah, Python, AI, atau topik lain). Belajar konsep dan latihan; waktu membangun proyek dicatat terpisah.',15],
+[3,'Murojaah setelah Maghrib — 45 menit','Catat surah/ayat dan bagian yang perlu diulang.',10],
+[3,'Murojaah setelah Isya — 45 menit','Utamakan ketepatan dan kelancaran.',10],
+[4,'Olahraga / aktivitas fisik 20–30 menit','Pilih aktivitas aman dan menyenangkan.',5],
+[4,'Screen time terkontrol','Sisakan waktu tanpa layar.',5],
+[4,'Daily reflection & persiapan besok','Tentukan maksimal 3 prioritas besok.',5],
+[4,'Persiapan tidur sesuai target 20.00','Mulai wind-down untuk istirahat cukup.',5]
+];let a=slots.map((x,i)=>x?({id:`${d}-${i}`,g:x[0],name:x[1],desc:x[2],xp:x[3]}):null).filter(Boolean);let p=project(d);a.push({id:`${d}-project`,g:2,name:`Fokus utama · ${p[0]}`,desc:`40 menit. ${p[1]}`,xp:p[2]});let sp=secondaryProject(d);if((d-1)%7!==6)a.push({id:`${d}-secondary`,g:2,name:`Proyek sekunder · ${sp[0]}`,desc:sp[1],xp:8});a.push({id:`${d}-review`,g:2,name:'Review kesalahan belajar',desc:'Tinjau kesalahan atau catatan dari sesi belajar.',xp:5});if((d-1)%7===6)a.push({id:`${d}-weekly`,g:2,name:'Weekly review',desc:'Evaluasi tujuan, proyek, murojaah, dan kondisi diri.',xp:10});return a}
+const all=Array.from({length:14},(_,i)=>tasks(i+1));function save(){localStorage.setItem('mpu-v1',JSON.stringify(state));$('saved').textContent='✓ Tersimpan otomatis di perangkat ini.';window.dispatchEvent(new Event('mpu-state-changed'))}
+function stat(a){let n=a.filter(t=>state.checks[t.id]).length;return {n,total:a.length,p:n?Math.round(n/a.length*100):0}}
+function totalxp(){return all.flat().filter(t=>state.checks[t.id]).reduce((s,t)=>s+t.xp,0)}
+function setring(id,p){$(''+id).style.strokeDashoffset=307.9*(1-p/100)}
+
+
+function buildCity(completedFlags){
+ const W=900,base=286;
+ let out=`<svg viewBox="0 0 900 300" role="img" aria-label="14 slot perkembangan kota">
+ <defs>
+  <linearGradient id="tower" x1="0" y1="0" x2="1" y2="1">
+   <stop stop-color="#294b7c"/>
+   <stop offset=".5" stop-color="#172747"/>
+   <stop offset="1" stop-color="#0a1428"/>
+  </linearGradient>
+  <filter id="glow">
+   <feGaussianBlur stdDeviation="3" result="b"/>
+   <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+ </defs>
+ <path d="M0 ${base}H${W}" stroke="#42dff4" stroke-opacity=".3" stroke-width="2"/>`;
+
+ for(let i=0;i<14;i++){
+  const x=12+i*63;
+  const w=46;
+  const built=completedFlags[i];
+  const h=78+i*9;
+  const top=base-h;
+  const neon=i%3===0?'#5beaff':i%3===1?'#ff64c7':'#b49aff';
+
+  // Fondasi tetap ada untuk setiap hari
+  out+=`<g transform="translate(${x},0)">
+   <rect x="0" y="${base-13}" width="${w}" height="13"
+    fill="${built?'#152b49':'#101b30'}"
+    stroke="${built?neon:'#35415a'}"
+    stroke-opacity="${built?'.8':'.35'}"/>`;
+
+  // Slot kosong jika hari belum mencapai 70%
+  if(!built){
+   out+=`<path d="M5 ${base-18}H${w-5}"
+    stroke="#52627c" stroke-opacity=".35"
+    stroke-dasharray="3 4"/>`;
+  }else{
+   // Gedung bertambah tinggi berdasarkan nomor hari
+   out+=`<path d="M0 ${base}V${top+18}
+    L${w/2} ${top}L${w} ${top+18}V${base}Z"
+    fill="url(#tower)" stroke="${neon}" stroke-width="1.5"/>
+
+    <path d="M${w/2} ${top}V${top-12-i*.25}"
+    stroke="${neon}" stroke-width="2" filter="url(#glow)"/>`;
+
+   // Jendela
+   const rows=Math.max(3,Math.floor(h/16));
+   for(let r=0;r<rows;r++){
+    for(let c=0;c<3;c++){
+     const wx=7+c*14;
+     const wy=top+25+r*13;
+     if(wy<base-18){
+      out+=`<rect x="${wx}" y="${wy}" width="5" height="6"
+       rx="1" fill="${(r+c)%3===0?'#ffe8a6':neon}"
+       opacity=".85"/>`;
+     }
+    }
+   }
+
+   // Detail tambahan untuk gedung pada hari-hari berikutnya
+   if(i>=5){
+    out+=`<path d="M5 ${top+45}H${w-5}"
+     stroke="#fff0bd" stroke-opacity=".55"/>`;
+   }
+   if(i>=9){
+    out+=`<rect x="10" y="${base-35}" width="${w-20}" height="12"
+     fill="#263d61" stroke="#ffe8a6"/>`;
+   }
+  }
+
+  out+=`<text x="${w/2}" y="298" text-anchor="middle"
+   font-size="8" fill="#9baac8">${i+1}</text></g>`;
+ }
+
+ return out+`</svg>`;
+}
+
+
+window.reloadPlanner=()=>{try{state=JSON.parse(localStorage.getItem('mpu-v1'))||state;state.checks=state.checks||{};state.notes=state.notes||{};state.evaluations=state.evaluations||{};state.missReasons=state.missReasons||{};renderDaily();renderHome();}catch(e){}};
+function renderHome(){let s=stat(all[day-1]),z=stat(all.flat()),xp=totalxp(),lv=Math.floor(xp/100)+1;$('pct').textContent=s.p+'%';setring('arc',s.p);$('todaybar').style.width=s.p+'%';$('todaystatus').textContent=s.p===100?'Mission complete!':s.p?'Mission in progress':'Mission not started';$('count').textContent=`${s.n} dari ${s.total} tugas selesai`;$('totalpct').textContent=z.p+'% total';$('totalbar').style.width=z.p+'%';$('xp').textContent=xp;$('level').textContent=lv;let streak=0;
+const completedFlags=all.map(a=>stat(a).p>=70);
+let completedDays=completedFlags.filter(Boolean).length;
+
+for(let i=0;i<14;i++){
+ if(completedFlags[i] && i===streak) streak++;
+}$('streak').textContent=streak;
+let stage=Math.min(5,Math.ceil(completedDays/3));
+let worlds=['Empty Development Zone','First Landmark','Neon District','Skyline District','Luxury Megacity','Cyberpunk Capital'];$('world').textContent=worlds[Math.min(5,Math.floor(completedDays/3))];$('stage').textContent=`${completedDays}/14 BUILDINGS · ${completedDays===14?'CITY COMPLETE':'CONSTRUCTION IN PROGRESS'}`;$('cityCaption').textContent=`${completedDays} / 14 BUILDINGS CONSTRUCTED`;$('citySkyline').innerHTML=buildCity(completedFlags);let p=project(day);$('focus').innerHTML=[['English','60 menit'],['Materi sekolah (Academic)','50–60 menit'],[`Fokus: ${p[0]}`,'40 menit'],[`Sekunder: ${secondaryProject(day)[0]}`,(day-1)%7===6?'Istirahat':'20 menit']].map(x=>`<div class="metric"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}
+
+function renderAccountability(percent){
+ const record=state.evaluations[day]||{};
+ const status=$('accountabilityStatus'), penalty=$('writingPenalty'), done=$('accountabilityDone');
+ penalty.style.display='none';done.style.display='none';$('handwritingDone').checked=!!record.handwritingDone;
+ if(!record.closed){
+  status.textContent=`Progres hari ini ${percent}%. Tutup evaluasi saat kamu benar-benar selesai menjalani hari ini.`;
+  $('accountabilityActions').style.display='flex';
+ }else if(record.exempt){
+  status.textContent='Hari ini ditandai memiliki kendala di luar kendali. Tidak ada punishment.';
+  $('accountabilityActions').style.display='none';
+ }else if(percent>=70){
+  status.textContent=`${percent}% — target minimal 70% tercapai. Tidak ada writing penalty.`;
+  $('accountabilityActions').style.display='none';
+ }else if(record.handwritingDone){
+  status.textContent=`${percent}% — evaluasi tulisan tangan sudah dikonfirmasi.`;
+  $('accountabilityActions').style.display='none';
+  done.style.display='block';done.textContent='✓ Evaluasi tangan 1 halaman tercatat selesai.';
+ }else{
+  status.textContent=`${percent}% — di bawah target 70%. Evaluasi tulisan tangan diperlukan.`;
+  $('accountabilityActions').style.display='none';penalty.style.display='block';
+ }
+}
+
+function renderDaily(){let a=all[day-1],s=stat(a),p=project(day);$('missionSpotlight').innerHTML=`<div class="eyebrow">TODAY'S PROJECT PLAN</div><h2 style="margin:6px 0">Fokus utama · ${p[0]}</h2><p class="muted">40 menit · ${p[1]}</p><div class="metric"><span>Proyek sekunder · ${secondaryProject(day)[0]}</span><b>${(day-1)%7===6?'Istirahat':'20 menit'}</b></div><p class="muted">${secondaryProject(day)[1]}</p><small class="muted">Total sesi proyek sekitar 60 menit pada Senin–Sabtu: 40 menit fokus utama + 20 menit pemeliharaan proyek sekunder. Minggu untuk review dan istirahat.</small>`;$('day').value=day;$('daytitle').textContent=`Day ${day} · ${['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'][(day-1)%7]}`;$('dpct').textContent=s.p+'%';setring('darc',s.p);$('dstatus').textContent=s.p===100?'All missions complete':s.p?'Mission in progress':'Ready for takeoff';$('dcount').textContent=`${s.n} / ${s.total} tugas · ${a.filter(t=>state.checks[t.id]).reduce((v,t)=>v+t.xp,0)} XP`;let out='';names.forEach((n,g)=>{let ts=a.filter(t=>t.g===g);if(!ts.length)return;out+=`<div class="group"><h3>${n} <small>(${ts.filter(t=>state.checks[t.id]).length}/${ts.length})</small></h3>`+ts.map(t=>`<div class="task ${state.checks[t.id]?'done':''}" style="flex-wrap:wrap"><input type="checkbox" ${state.checks[t.id]?'checked':''} onchange="toggle('${t.id}')"><label style="flex:1">${t.name}<small>${t.desc}</small></label><span class="xp">+${t.xp} XP</span>${state.checks[t.id]?'':`<div style="width:100%;padding-left:30px"><textarea class="miss-reason" data-task="${t.id}" rows="2" placeholder="Keterangan jika miss: tulis alasan tugas ini terlewat..." style="width:100%;resize:vertical">${escHtml((state.missReasons||{})[t.id]||'')}</textarea></div>`}</div>`).join('')+'</div>'});$('taskgroups').innerHTML=out;['best','improve','missed','recovery'].forEach(k=>$(k).value=(state.notes[day]||{})[k]||'');renderAccountability(s.p)}
+
+$('closeDayBtn').onclick=()=>{if(currentRole==='supervisor')return;
+ const s=stat(all[day-1]);
+ state.evaluations[day]={...(state.evaluations[day]||{}),closed:true,exempt:false};
+ save();renderDaily();
+};
+$('exemptDayBtn').onclick=()=>{if(currentRole==='supervisor')return;
+ state.evaluations[day]={closed:true,exempt:true,handwritingDone:false};
+ save();renderDaily();
+};
+$('saveHandwritingBtn').onclick=()=>{if(currentRole==='supervisor')return;
+ if(!$('handwritingDone').checked){toast('Centang konfirmasi setelah evaluasi tangan selesai.');return;}
+ state.evaluations[day]={...(state.evaluations[day]||{}),closed:true,exempt:false,handwritingDone:true};
+ save();renderDaily();toast('Evaluasi tercatat');
+};
+
+window.toggle=id=>{if(currentRole==='supervisor')return;state.checks[id]=!state.checks[id];save();renderDaily();renderHome();toast(state.checks[id]?'Mission completed · XP earned':'Checklist updated')};save();renderDaily();renderHome();toast(state.checks[id]?'Mission completed · XP earned':'Checklist updated')};
+document.addEventListener('input',e=>{if(currentRole==='supervisor')return;if(e.target.classList&&e.target.classList.contains('miss-reason')){state.missReasons=state.missReasons||{};state.missReasons[e.target.dataset.task]=e.target.value;save();}});
+
+['best','improve','missed','recovery'].forEach(k=>$(k).addEventListener('input',()=>{state.notes[day]=state.notes[day]||{};state.notes[day][k]=$(k).value;save()}));
+function renderBadges(){let xp=totalxp(),s=stat(all.flat()),st=0;for(let i=0;i<14&&stat(all[i]).p>=70;i++)st++;let b=[['🚀','First launch','Selesaikan tugas pertama.',s.n>=1],['🛰️','Orbit explorer','Kumpulkan 100 XP.',xp>=100],['🌙','Steady rhythm','3 hari berurutan dengan progres minimal 70%.',st>=3],['🌌','Universe builder','Kumpulkan 500 XP.',xp>=500],['🏆','14-day journey','Selesaikan minimal 70% checklist.',s.p>=70],['✨','Full constellation','Selesaikan seluruh checklist.',s.p===100]];$('achievements').innerHTML=b.map(x=>`<div class="achievement ${x[3]?'':'locked'}">${x[0]} <b>${x[1]}</b> ${x[3]?'✓':''}<div class="muted">${x[2]}</div></div>`).join('');$('history').innerHTML=all.map((a,i)=>{let v=stat(a);return `<div class="metric"><span>Day ${i+1}</span><b>${v.p}% · ${v.n}/${v.total}</b></div><div class="bar"><i style="width:${v.p}%"></i></div>`}).join('')}
+function switchPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='daily')renderDaily();if(p==='home')renderHome();if(p==='badges')renderBadges()}window.switchPage=switchPage;document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+$('day').innerHTML=all.map((_,i)=>`<option value="${i+1}">Day ${i+1}</option>`).join('');$('day').onchange=e=>{day=+e.target.value;renderDaily();renderHome()};$('prev').onclick=()=>{day=Math.max(1,day-1);renderDaily();renderHome()};$('next').onclick=()=>{day=Math.min(14,day+1);renderDaily();renderHome()};
+$('backup').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-progress-universe-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup dibuat')};$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!d.checks||!d.notes)throw 0;state=d;state.evaluations=state.evaluations||{};state.missReasons=state.missReasons||{};save();renderHome();renderDaily();renderBadges();toast('Backup dipulihkan')}catch(x){toast('File backup tidak valid')}};
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1700)}
+renderHome();renderDaily();renderBadges();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, collection, getDocs, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+// Isi konfigurasi ini dari Firebase Console > Project settings > Your apps > Web app.
+const firebaseConfig = {
+  apiKey: "AIzaSyCdR_7KJUWx7OeAU7C45pGHGSdy_ht8hZs",
+  authDomain: "my-progress-universe.firebaseapp.com",
+  projectId: "my-progress-universe",
+  storageBucket: "my-progress-universe.firebasestorage.app",
+  messagingSenderId: "93706882233",
+  appId: "1:93706882233:web:21e6e0b297107e6ec9df68"
+};
+// Isi dengan email Student dan Supervisor yang diizinkan.
+// Gunakan Firebase Authentication UID (bukan alamat email) agar email pribadi
+// tidak perlu ditulis di repository GitHub publik.
+const STUDENT_UID = "0WxIE1ZIj9VLgpzBS2xySKGa0ho2";
+const SUPERVISOR_UID = "5KEPRtYF4qXoXCDzPhb6pBfePnJ3";
+
+const statusEl=document.getElementById('cloudStatus');
+const loginBtn=document.getElementById('googleLogin');
+const syncBtn=document.getElementById('cloudSync');
+const logoutBtn=document.getElementById('googleLogout');
+const supervisorPanel=document.getElementById('supervisorPanel');
+const feedbackPanel=document.getElementById('feedbackPanel');
+const reportsList=document.getElementById('reportsList');
+let app,auth,db,currentUser=null,currentRole=null;
+const localState=()=>JSON.parse(localStorage.getItem('mpu-v1')||'{}');
+const say=t=>statusEl.textContent=t;
+const allowed=(uid)=>uid===STUDENT_UID||uid===SUPERVISOR_UID;
+function showRole(){
+ loginBtn.disabled=!!currentUser;syncBtn.disabled=!currentUser||currentRole!=='student';logoutBtn.disabled=!currentUser;
+ supervisorPanel.style.display=currentRole==='supervisor'?'block':'none';
+ feedbackPanel.style.display=currentRole==='supervisor'?'block':'none';
+ document.getElementById('roleInfo').textContent=currentUser?`Login: ${currentUser.email} · Role: ${currentRole}`:'Akun Student mengisi laporan. Akun Supervisor dapat melihat laporan dan memberi umpan balik.';
+}
+
+try {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+
+  onAuthStateChanged(auth, async user => {
+    currentUser = user;
+    currentRole = null;
+
+    if (user) {
+      if (!allowed(user.uid)) {
+        say('Akun ini belum diizinkan.');
+        await signOut(auth);
+        currentUser = null;
+        showRole();
+        return;
+      }
+
+      currentRole = user.uid === STUDENT_UID
+        ? 'student'
+        : 'supervisor';
+
+      say(`Terhubung sebagai ${currentRole}.`);
+
+      try {
+        if (currentRole === 'student') {
+          await pullStudent();
+        } else {
+          await loadSupervisorReports();
+        }
+      } catch (error) {
+        say('Gagal memuat data cloud: ' + error.message);
+      }
+    } else {
+      say('Belum login. Data lokal tetap tersimpan di perangkat ini.');
+    }
+
+    showRole();
+  });
+
+} catch (e) {
+  say('Firebase belum siap: ' + e.message);
+}
+
+async function pullStudent(){
+ const ref=doc(db,'reports',currentUser.uid),snap=await getDoc(ref);
+ if(snap.exists()){
+  const remote=snap.data().state||{};
+  // Merge remote state into local without deleting existing local-only entries.
+  const local=localState();
+  const merged={...local,...remote,checks:{...(local.checks||{}),...(remote.checks||{})},notes:{...(local.notes||{}),...(remote.notes||{})},evaluations:{...(local.evaluations||{}),...(remote.evaluations||{})},missReasons:{...(local.missReasons||{}),...(remote.missReasons||{})}};
+  localStorage.setItem('mpu-v1',JSON.stringify(merged));
+  if(typeof window.reloadPlanner==='function')window.reloadPlanner();
+ }
+}
+async function pushStudent(){
+ if(currentRole!=='student')return;
+ const state=localState();
+ await setDoc(doc(db,'reports',currentUser.uid),{uid:currentUser.uid,email:currentUser.email,displayName:currentUser.displayName||'',state,updatedAt:serverTimestamp()},{merge:true});
+ say('✓ Laporan berhasil disinkronkan ke cloud.');
+}
+loginBtn.addEventListener('click',async()=>{
+ if(!auth){say('Lengkapi konfigurasi Firebase terlebih dahulu.');return;}
+ try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){say('Login gagal: '+e.message);}
+});
+syncBtn.addEventListener('click',async()=>{try{await pushStudent();}catch(e){say('Sinkronisasi gagal: '+e.message);}});
+logoutBtn.addEventListener('click',async()=>{if(auth)await signOut(auth);});
+
+reportsList.addEventListener('click', async (e) => {
+  const btn = e.target.closest('.save-report-feedback');
+  if (!btn) return;
+  if (currentRole !== 'supervisor') return;
+
+  const card = btn.closest('[data-report-id]');
+  const reportId = card.dataset.reportId;
+  const feedback = card.querySelector('.report-feedback').value.trim();
+
+  if (!feedback) {
+    say('Tulis feedback terlebih dahulu.');
+    return;
+  }
+
+  try {
+    await updateDoc(doc(db, 'reports', reportId), {
+      supervisorFeedback: feedback,
+      feedbackAt: serverTimestamp()
+    });
+    say('✓ Feedback berhasil disimpan.');
+    await loadSupervisorReports();
+  } catch (e) {
+    say('Gagal menyimpan feedback: ' + e.message);
+  }
+});
+
+async function loadSupervisorReports() {
+  const snap = await getDocs(collection(db, 'reports'));
+
+  if (!snap.size) {
+    reportsList.textContent = 'Belum ada laporan Student.';
+    return;
+  }
+
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[c]);
+
+  reportsList.innerHTML = snap.docs.map(d => {
+    const r = d.data();
+    const st = r.state || {};
+    const checks = st.checks || {};
+    const done = Object.values(checks).filter(Boolean).length;
+    const feedback = r.supervisorFeedback || '';
+
+    return `
+      <div class="card" data-report-id="${esc(d.id)}" style="margin:8px 0">
+        <b>${esc(r.displayName || r.email || 'Student')}</b>
+        <p><small>Update: ${r.updatedAt?.toDate?.()?.toLocaleString?.() || 'Belum tersedia'}</small></p>
+        <p>${done} checklist selesai dari ${Object.keys(checks).length}</p>
+        <details>
+          <summary>Lihat data laporan</summary>
+          <pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(JSON.stringify(st, null, 2))}</pre>
+        </details>
+        <label>Feedback Ustadzah</label>
+        <textarea class="report-feedback" rows="3" style="width:100%">${esc(feedback)}</textarea>
+        <button type="button" class="save-report-feedback">Simpan feedback</button>
+      </div>
+    `;
+  }).join('');
+}
+
+window.addEventListener('mpu-state-changed',()=>{if(currentRole==='student')pushStudent().catch(e=>say('Sync gagal: '+e.message));});
+</script>
+
+</body></html>
